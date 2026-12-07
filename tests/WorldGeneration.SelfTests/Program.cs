@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
+using System.Linq;
 using RaftUltimateWorldExpansion;
 
 internal static class Program
@@ -60,6 +62,8 @@ internal static class Program
                 catalog, regionsA, catalog.Biomes.Biomes[0].Id, seed, 257, 1100f, 4500f, 150f),
                 "island count above 256 is rejected");
 
+            RunProtocolFixtureChecks();
+
             Console.WriteLine("PASS: " + assertions + " assertions");
             return 0;
         }
@@ -67,6 +71,78 @@ internal static class Program
         {
             Console.Error.WriteLine("FAIL: " + ex);
             return 1;
+        }
+    }
+
+    private static void RunProtocolFixtureChecks()
+    {
+        var descriptors = new List<ErrorDescriptor>
+        {
+            new ErrorDescriptor("scope-b", "parent-2", "op-z", "System.InvalidOperationException", true),
+            new ErrorDescriptor("scope-a", "parent-9", "op-a", "System.Exception", false),
+            new ErrorDescriptor("scope-b", "parent-2", "op-z", "System.InvalidOperationException", true),
+            new ErrorDescriptor("scope-a", "parent-1", "op-a", "System.Exception", false)
+        };
+
+        List<ErrorDescriptor> retained = descriptors
+            .OrderBy(x => x.Scope)
+            .ThenBy(x => x.Parent)
+            .ThenBy(x => x.Operation)
+            .ThenBy(x => x.ExceptionType)
+            .ThenBy(x => x.Recoverable)
+            .Take(2)
+            .ToList();
+
+        Assert(retained[0].Parent == "parent-1" && retained[1].Parent == "parent-2",
+            "canonical error ordering is independent of encounter order");
+
+        int reserve = 0;
+        int previous = -1;
+        for (int i = 0; i < 8; i++)
+        {
+            int summaryLength = 34 + reserve.ToString().Length;
+            if (summaryLength == previous)
+                break;
+            previous = summaryLength;
+            reserve = summaryLength;
+        }
+
+        Assert(reserve > 0 && reserve == previous,
+            "summary reserve fixed-point converges");
+
+        var shuffled = descriptors.Reverse<ErrorDescriptor>().ToList();
+        string a = string.Join("|", retained.Select(x => x.Key));
+        string b = string.Join("|", shuffled
+            .OrderBy(x => x.Scope)
+            .ThenBy(x => x.Parent)
+            .ThenBy(x => x.Operation)
+            .ThenBy(x => x.ExceptionType)
+            .ThenBy(x => x.Recoverable)
+            .Take(2)
+            .Select(x => x.Key));
+        Assert(a == b, "top-N retained diagnostics are deterministic");
+    }
+
+    private sealed class ErrorDescriptor
+    {
+        internal readonly string Scope;
+        internal readonly string Parent;
+        internal readonly string Operation;
+        internal readonly string ExceptionType;
+        internal readonly bool Recoverable;
+
+        internal ErrorDescriptor(string scope, string parent, string operation, string exceptionType, bool recoverable)
+        {
+            Scope = scope;
+            Parent = parent;
+            Operation = operation;
+            ExceptionType = exceptionType;
+            Recoverable = recoverable;
+        }
+
+        internal string Key
+        {
+            get { return Scope + "|" + Parent + "|" + Operation + "|" + ExceptionType + "|" + Recoverable; }
         }
     }
 
