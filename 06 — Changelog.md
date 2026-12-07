@@ -205,3 +205,10 @@ Documentation/design only. No C# source, build, package, installation, local Obs
 - Rechecked the latest main CI run `42664948843`: `data-generation-tests` passed 69 assertions on .NET SDK 8.0.427. This does not test the diagnostic protocol or RML mod.
 - No RaftModLoader API changes were made, so no new API compatibility claim was introduced. The last official API-source audit remains the 2026-11-09 record.
 - Documentation/design only. No C# source, build, package, local Obsidian vault, Desktop Commander device, game process, save, installed mod or runtime state was accessed or changed.
+
+## 2026-12-07 — repository-only G0 fixture checks
+- Added executable fixture checks to `tests/WorldGeneration.SelfTests/Program.cs`.
+- Covered deterministic canonical top-N ERROR retention, encounter-order independence, duplicate descriptor handling and SUMMARY reserve fixed-point convergence.
+- Kept the checks independent of Raft assemblies and runtime state.
+- Commit: `dd46ca2f3cff55c4cd1fea6339cdefec24b9f1a9`.
+- Fresh CI result was not yet available at report time; no runtime or local-device claim is made.
