@@ -64,3 +64,7 @@ Existing custom Landmark, AssetBundle, custom ChunkPointType, persistence, multi
 - **G033-T01–G033-T10:** design acceptance cases added; all remain NOT RUN because no writer/parser fixture harness exists and formal G0 approval is pending.
 - **ISSUE-020 — Local validation environment unavailable:** still OPEN. Desktop Commander device discovery returned no connected devices on 2026-11-16; the local Obsidian vault, exact game assemblies, staged package and runtime state remain inaccessible.
 - Existing custom Landmark, AssetBundle, custom ChunkPointType, persistence, multiplayer and asset-workflow blockers remain open.
+
+## 2026-12-07 — fixture coverage update
+- **ISSUE-022 — G0 fixture scope is intentionally partial:** executable checks now cover deterministic top-N retention and SUMMARY reserve convergence, but do not validate the full UWE-META/1 writer/parser, escaped-length accounting, terminal status semantics, or any Raft runtime integration. **Open.**
+- **ISSUE-020 — Local validation environment unavailable:** remains open. No Windows device, local Obsidian vault, exact game assemblies or staged package were accessible in this run.
