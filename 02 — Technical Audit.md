@@ -108,3 +108,10 @@ The public documentation supports continuing with the existing RML mod project a
 The repository's data-only world-generation self-test workflow passed on both PR #1 runs; the latest is run 42664628650: 69 assertions under .NET SDK 8.0.427. This does not validate the RML entry point, Unity/Raft runtime APIs, AssetBundles, or live world integration.
 
 The v0.1.3 G0.3.1 review is a documentation correction only. No RML API call, Harmony patch, AssetBundle operation, game mutation, C# source change, build, package, installation, or runtime test was performed.
+
+## New repository-only evidence — 2026-12-07
+A small executable fixture layer was added to the existing data-only self-test program. It checks three G0 design invariants without referencing Raft assemblies: canonical top-N retention is independent of encounter order, duplicate ERROR descriptors remain valid as a bounded multiset, and the SUMMARY reserve calculation reaches a fixed point. This is executable fixture evidence for the isolated algorithms only; it is not evidence of UWE-META/1 wire compatibility, RML loading, or game runtime behavior.
+
+Commit: `dd46ca2f3cff55c4cd1fea6339cdefec24b9f1a9`.
+
+No local compiler, Windows device, Obsidian vault, or Raft installation was accessed in this run. Fresh CI for this commit had not returned at report time.
