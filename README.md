@@ -60,3 +60,5 @@ The RML project source and Core source are under their respective directories. T
 
 
 Diagnostic source review: `01 — Research/v0.1.2 Diagnostic Boundedness Audit.md`.
+
+- Added repository-only executable G0 fixture checks to the existing self-test program; fresh CI result pending for commit `dd46ca2f3cff55c4cd1fea6339cdefec24b9f1a9`.
