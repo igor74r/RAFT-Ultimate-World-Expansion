@@ -248,3 +248,11 @@ Documentation-only. No implementation, local build, package, installation or gam
 - [ ] Formal G0 approval remains pending until exact target-build metadata/IL and required fixture evidence are available.
 
 Documentation-only. No local machine, Obsidian vault, compiler, game process, save, package, or installed game files were accessed.
+
+## Repository-only fixture step — 2026-12-07
+- [x] Added executable repository-only fixture checks for G0 diagnostic invariants to `tests/WorldGeneration.SelfTests/Program.cs`.
+- [x] Covered canonical top-N ERROR retention, encounter-order independence, duplicate descriptor handling, and SUMMARY reserve fixed-point convergence.
+- [ ] Fresh GitHub Actions result for commit `dd46ca2f3cff55c4cd1fea6339cdefec24b9f1a9` is not yet available.
+- [ ] This fixture does not prove Raft/RML compatibility, runtime loading, or exact UWE-META/1 serialization.
+
+**Current next step:** run the updated self-test workflow, then review whether the fixture assertions should be split into a dedicated protocol-test project before implementing a production writer/parser.
