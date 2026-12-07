@@ -211,3 +211,13 @@ The following cases were added from the G0.3.2 audit and G0.3.3 reconciliation. 
 | G033-T10 | Parser recounts fixture containing SUMMARY and terminal TRUNCATED | Record/error/truncation counts and escaped-character fixed point match | NOT RUN |
 
 These tests remain blocked behind formal G0 approval and creation of the explicitly authorized offline fixture implementation. They do not validate Raft or RML APIs.
+
+## G0 fixture checks added — 2026-12-07
+The existing `WorldGeneration.SelfTests` executable now includes repository-only checks for:
+
+- deterministic canonical ordering before top-N retention;
+- encounter-order independence;
+- duplicate ERROR descriptor preservation as a multiset;
+- bounded SUMMARY reserve fixed-point convergence.
+
+These checks run in the existing .NET 8 workflow and intentionally avoid game assemblies. They are a first executable gate for G0 design invariants, not a parser/writer conformance suite. The commit containing them is `dd46ca2f3cff55c4cd1fea6339cdefec24b9f1a9`; no fresh workflow result was available when this report was prepared.
