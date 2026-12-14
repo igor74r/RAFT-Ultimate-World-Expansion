@@ -1,3 +1,10 @@
+## Automation run update — 2026-12-14
+- Extended the isolated G0 fixture layer with deterministic UWE-META escaping, committed-stream counter accounting, and explicit truncation precedence checks.
+- Commit: `afc400da535e31e1e35cb490e7fa59a9b4b8b682`.
+- No local compiler, Windows device, Obsidian vault, Raft installation, or runtime state was accessed.
+- Fresh CI result is pending; fixture execution is not yet claimed as passed.
+- Current public RaftModLoader index lists RML 2.8.15 for Raft Update 1.1 (release 2026-12-13). This updates the research baseline only; compatibility with this project has not been tested.
+
 # Authoritative repository-only status — 2026-11-16
 
 This block supersedes conflicting older status paragraphs below. Historical build and installation reports are not fresh verification.
