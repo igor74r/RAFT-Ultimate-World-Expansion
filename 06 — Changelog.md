@@ -1,3 +1,11 @@
+## 2026-12-14 — G0 fixture extension and API baseline refresh
+
+- Extended `tests/WorldGeneration.SelfTests/Program.cs` with executable checks for UWE-META escaping, committed-stream counters, and truncation-reason precedence.
+- Kept the checks repository-only and independent of Raft runtime assemblies.
+- Commit: `afc400da535e31e1e35cb490e7fa59a9b4b8b682`.
+- Refreshed the external research note: RaftModLoader public sources list RML 2.8.15 for Raft Update 1.1, released 2026-12-13. This is not local compatibility evidence.
+- Fresh CI pending at report time.
+
 
 ### Read-only World probe source and package — 2026-11-06
 - Created documentation/project backup at 05 — Releases/backup-docs-20261106-worldgen-audit and backup-rml-project-20261106-pre-worldprobe before edits.
