@@ -1,3 +1,9 @@
+## Automation run update — 2026-12-14
+
+- G0 fixture checks now also cover UWE-META escaping, committed-stream counters, and truncation precedence.
+- Commit: `afc400da535e31e1e35cb490e7fa59a9b4b8b682`; fresh CI pending.
+- Public RaftModding sources list RML 2.8.15 for Raft Update 1.1 (released 2026-12-13). The project's runtime evidence remains limited to RML 2.8.10 until a local retest.
+
 # Raft: Ultimate World Expansion
 
 Глобальный мод для **Raft**. Проект находится на ранней стадии: подтверждённая совместимость и безопасное ядро важнее количества контента.

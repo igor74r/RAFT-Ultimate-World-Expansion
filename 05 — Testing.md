@@ -1,3 +1,12 @@
+## Automation run update — 2026-12-14
+
+Added repository-only executable assertions for:
+- UWE-META escaping of `|`, `\\`, CR and LF;
+- committed-stream record/error/truncation counters;
+- primary truncation-reason precedence.
+
+These are isolated fixture checks, not full protocol conformance or Raft runtime tests. Fresh CI for commit `afc400da535e31e1e35cb490e7fa59a9b4b8b682` is pending.
+
 
 ## Read-only World probe build — 2026-11-06
 | Check | Result | Evidence |
