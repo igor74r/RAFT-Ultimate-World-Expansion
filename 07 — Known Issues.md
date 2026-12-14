@@ -1,3 +1,7 @@
+## 2026-12-14 — fixture and loader-baseline update
+- **ISSUE-023 — Full UWE-META conformance remains open:** escaping, committed-stream counters and truncation precedence now have isolated executable checks, but writer/parser integration, exact escaped-length accounting and terminal-status behavior remain unimplemented.
+- **ISSUE-024 — Loader-version drift:** public RaftModding sources now list RML 2.8.15 for Raft Update 1.1 (released 2026-12-13), while this project has only historical runtime evidence for RML 2.8.10. A local compatibility check is required before changing the supported baseline.
+
 
 ## Current issue status reconciliation — 2026-11-06
 This section supersedes stale statuses in the original table above.
