@@ -1,3 +1,9 @@
+## Automation run update — 2026-12-14
+- Added executable repository-only fixture checks for UWE-META escaping, committed-stream counters, and truncation-reason precedence.
+- These checks remain independent of Raft assemblies and do not prove RML/game compatibility.
+- Fresh CI for commit `afc400da535e31e1e35cb490e7fa59a9b4b8b682` is pending.
+- Public RaftModLoader sources now list RML 2.8.15 for Raft Update 1.1, released 2026-12-13; the repository's tested configuration remains 2.8.10 until a local runtime check is performed.
+
 # Authoritative current status — 2026-11-16
 
 This block is the single current status summary. Older entries below are historical session records and must not be read as current instructions or status when they conflict with this block.
