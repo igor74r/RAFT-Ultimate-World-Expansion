@@ -1,3 +1,7 @@
+## 2026-12-21 — ISSUE-025 resolved
+- The incorrect expected top-N parent was corrected in commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb`.
+- Follow-up workflow run `50861968889` passed with 76 assertions. **Resolved for the current fixture implementation.**
+- ISSUE-023 (full UWE-META conformance), ISSUE-024 (RML version drift) and ISSUE-020 (local validation environment unavailable) remain open.
 ## 2026-12-21 — ISSUE-025: G0 fixture expectation mismatch
 - PR #3 CI run `49344312892` exposed a failing canonical top-N assertion. The fixture expected `parent-2`, although the declared sort order compares `scope` first and therefore selects `parent-1` and `parent-9` from `scope-a` before any `scope-b` item.
 - Corrected the fixture expectation in commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb`. Resolution remains **pending fresh CI**.
