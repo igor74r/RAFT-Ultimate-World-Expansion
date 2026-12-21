@@ -1,3 +1,8 @@
+## 2026-12-21 — fix G0 fixture expectation after CI failure
+- Inspected PR #3 CI run `49344312892`; diagnosed the top-N assertion's expected value as inconsistent with the implemented canonical sort order.
+- Corrected the expected retained second parent from `parent-2` to `parent-9` in `tests/WorldGeneration.SelfTests/Program.cs`.
+- Commit: `e6e270e5e66abb112a079c87e45b38cfc06c78fb`.
+- Follow-up CI not yet verified. No production/game code changed.
 ## 2026-12-14 — G0 fixture extension and API baseline refresh
 
 - Extended `tests/WorldGeneration.SelfTests/Program.cs` with executable checks for UWE-META escaping, committed-stream counters, and truncation-reason precedence.
