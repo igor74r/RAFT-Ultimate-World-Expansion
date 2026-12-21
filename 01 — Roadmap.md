@@ -1,3 +1,8 @@
+## Automation run update — 2026-12-21
+- PR #3 CI run `49344312892` failed in `data-generation-tests` at the canonical top-N fixture assertion. The fixture expected `parent-2`, but ordinal string sorting across the full key correctly selects `parent-1` then `parent-9` because `scope-a` sorts before `scope-b`.
+- Corrected the expected second retained parent in `tests/WorldGeneration.SelfTests/Program.cs` (commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb`). This is a test-fixture expectation correction; production world-generation code was not changed.
+- A fresh CI run for the correction is not yet verified. PR #3 remains open; no merge is claimed.
+- Current phase remains PHASE 0 / G0 design review. No Raft runtime, local Windows device, Obsidian vault, or game assemblies were accessed.
 ## Automation run update — 2026-12-14
 - Added executable repository-only fixture checks for UWE-META escaping, committed-stream counters, and truncation-reason precedence.
 - These checks remain independent of Raft assemblies and do not prove RML/game compatibility.
