@@ -1,3 +1,7 @@
+## 2026-12-21 — follow-up CI verified
+- Workflow run `50861968889` for corrected fixture commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb` completed successfully.
+- Job log reports `PASS: 76 assertions` on .NET SDK 8.0.428.
+- Scope remains repository-only: catalog/world-planning self-tests and isolated G0 fixture assertions. No RML project build, UWE-META writer/parser integration, Raft runtime or Landmark registration was tested.
 ## 2026-12-21 — CI failure diagnosis and fixture correction
 - Inspected PR #3 head and downloaded the exact failing GitHub Actions job log (run `49344312892`, job `151847824079`).
 - Failure was deterministic and isolated: the top-N fixture's expected order was wrong. The canonical key sorts by scope first; both `scope-a` entries precede `scope-b`, so the retained parents are `parent-1` and `parent-9`.
