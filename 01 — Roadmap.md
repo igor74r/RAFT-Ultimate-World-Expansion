@@ -1,3 +1,7 @@
+## Automation run update — 2026-12-21 (follow-up CI)
+- Corrected fixture commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb` passed PR workflow run `50861968889` (run #20): `PASS: 76 assertions`, .NET SDK 8.0.428, job `data-generation-tests`.
+- The pass covers existing content-only world-generation tests plus repository-only G0 fixtures. It does not validate UWE-META writer/parser conformance or Raft/RML runtime integration.
+- PR #3 remains open; follow-up documentation-only run #21 was queued at the time of this update.
 ## Automation run update — 2026-12-21
 - PR #3 CI run `49344312892` failed in `data-generation-tests` at the canonical top-N fixture assertion. The fixture expected `parent-2`, but ordinal string sorting across the full key correctly selects `parent-1` then `parent-9` because `scope-a` sorts before `scope-b`.
 - Corrected the expected second retained parent in `tests/WorldGeneration.SelfTests/Program.cs` (commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb`). This is a test-fixture expectation correction; production world-generation code was not changed.
