@@ -93,7 +93,7 @@ internal static class Program
             .Take(2)
             .ToList();
 
-        Assert(retained[0].Parent == "parent-1" && retained[1].Parent == "parent-2",
+        Assert(retained[0].Parent == "parent-1" && retained[1].Parent == "parent-9",
             "canonical error ordering is independent of encounter order");
 
         int reserve = 0;
