@@ -1,3 +1,8 @@
+## 2026-12-21 — PR #3 CI regression and correction
+- Verified run `49344312892` failed at the first G0 fixture assertion; workflow setup and .NET 8 compilation completed.
+- Root cause: incorrect expected second parent in the fixture, not a compiler or game-integration failure. Canonical string ordering yields `scope-a/parent-1`, then `scope-a/parent-9`.
+- Corrected the expectation in `Program.cs`; follow-up run must pass before this fixture layer is accepted.
+- Existing passing main CI evidence (69 assertions) does not include this corrected PR-head state.
 ## Automation run update — 2026-12-14
 
 Added repository-only executable assertions for:
