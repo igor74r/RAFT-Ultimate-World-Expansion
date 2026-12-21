@@ -1,3 +1,6 @@
+## 2026-12-21 — corrected PR-head fixture CI PASS
+- Run `50861968889`, job `data-generation-tests`, completed successfully; exact log: `PASS: 76 assertions`, .NET SDK 8.0.428.
+- This confirms the corrected top-N expectation and all currently wired self-tests. It does not imply full protocol conformance or game integration.
 ## 2026-12-21 — PR #3 CI regression and correction
 - Verified run `49344312892` failed at the first G0 fixture assertion; workflow setup and .NET 8 compilation completed.
 - Root cause: incorrect expected second parent in the fixture, not a compiler or game-integration failure. Canonical string ordering yields `scope-a/parent-1`, then `scope-a/parent-9`.
