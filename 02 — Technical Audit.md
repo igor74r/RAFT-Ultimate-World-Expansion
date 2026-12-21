@@ -1,3 +1,8 @@
+## 2026-12-21 — CI failure diagnosis and fixture correction
+- Inspected PR #3 head and downloaded the exact failing GitHub Actions job log (run `49344312892`, job `151847824079`).
+- Failure was deterministic and isolated: the top-N fixture's expected order was wrong. The canonical key sorts by scope first; both `scope-a` entries precede `scope-b`, so the retained parents are `parent-1` and `parent-9`.
+- Corrected only the assertion expectation in `Program.cs`, commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb`.
+- No production code, Raft API assumptions, package, save or runtime state changed. Follow-up CI is pending verification.
 ## Automation run update — 2026-12-14
 - Extended the isolated G0 fixture layer with deterministic UWE-META escaping, committed-stream counter accounting, and explicit truncation precedence checks.
 - Commit: `afc400da535e31e1e35cb490e7fa59a9b4b8b682`.
