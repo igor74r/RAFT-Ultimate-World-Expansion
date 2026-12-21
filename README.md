@@ -1,3 +1,9 @@
+## Automation run update — 2026-12-21 (CI result)
+
+- Corrected G0 fixture commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb` passed GitHub Actions run `50861968889`: **76 assertions**, .NET SDK 8.0.428.
+- The run verifies the content-only world-generation self-tests and isolated G0 fixture assertions; it does not compile/load the RML mod or test Raft runtime integration.
+- PR #3 remains open. RML 2.8.15 remains a research baseline only; local compatibility is not verified.
+
 ## Automation run update — 2026-12-21
 
 - Investigated PR #3 workflow run `49344312892`, which failed at the canonical top-N fixture assertion.
