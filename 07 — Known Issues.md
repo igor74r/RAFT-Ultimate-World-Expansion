@@ -1,3 +1,7 @@
+## 2026-12-21 — ISSUE-025: G0 fixture expectation mismatch
+- PR #3 CI run `49344312892` exposed a failing canonical top-N assertion. The fixture expected `parent-2`, although the declared sort order compares `scope` first and therefore selects `parent-1` and `parent-9` from `scope-a` before any `scope-b` item.
+- Corrected the fixture expectation in commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb`. Resolution remains **pending fresh CI**.
+- This was a test expectation defect; it does not establish a defect in the production planner or UWE-META implementation.
 ## 2026-12-14 — fixture and loader-baseline update
 - **ISSUE-023 — Full UWE-META conformance remains open:** escaping, committed-stream counters and truncation precedence now have isolated executable checks, but writer/parser integration, exact escaped-length accounting and terminal-status behavior remain unimplemented.
 - **ISSUE-024 — Loader-version drift:** public RaftModding sources now list RML 2.8.15 for Raft Update 1.1 (released 2026-12-13), while this project has only historical runtime evidence for RML 2.8.10. A local compatibility check is required before changing the supported baseline.
