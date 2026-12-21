@@ -1,3 +1,10 @@
+## Automation run update — 2026-12-21
+
+- Investigated PR #3 workflow run `49344312892`, which failed at the canonical top-N fixture assertion.
+- Root cause: expected retained parents did not match the test's own full-key sort (`scope` is the first key). Correct retained values are `parent-1`, then `parent-9`.
+- Corrected the assertion in `tests/WorldGeneration.SelfTests/Program.cs`; commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb`.
+- Follow-up CI is pending; PR #3 remains open and no merge is claimed. No Raft runtime or local environment was accessed.
+
 ## Automation run update — 2026-12-14
 
 - G0 fixture checks now also cover UWE-META escaping, committed-stream counters, and truncation precedence.
