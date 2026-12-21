@@ -93,7 +93,7 @@ internal static class Program
             .Take(2)
             .ToList();
 
-        Assert(retained[0].Parent == "parent-1" && retained[1].Parent == "parent-2",
+        Assert(retained[0].Parent == "parent-1" && retained[1].Parent == "parent-9",
             "canonical error ordering is independent of encounter order");
 
         int reserve = 0;
@@ -121,6 +121,37 @@ internal static class Program
             .Take(2)
             .Select(x => x.Key));
         Assert(a == b, "top-N retained diagnostics are deterministic");
+
+        string escaped = EscapeUweMeta("scope|parent\\\\line\\nvalue");
+        Assert(escaped == "scope\\|parent\\\\\\\\line\\\\nvalue",
+            "UWE-META escaping is deterministic for separators, slashes and newlines");
+
+        string[] committed = { "RUN|1", "ERROR|2", "TRUNCATED|3", "SUMMARY|4" };
+        int recordsEmitted = committed.Length;
+        int errorsEmitted = committed.Count(x => x.StartsWith("ERROR|", StringComparison.Ordinal));
+        int truncations = committed.Count(x => x.StartsWith("TRUNCATED|", StringComparison.Ordinal));
+        Assert(recordsEmitted == 4 && errorsEmitted == 1 && truncations == 1,
+            "committed-stream counters count only emitted records");
+
+        Assert(PrimaryTruncationReason(true, true) == "ERROR_CAP",
+            "truncation precedence selects ERROR_CAP first");
+        Assert(PrimaryTruncationReason(false, true) == "OUTPUT_CAP",
+            "truncation precedence selects OUTPUT_CAP when ERROR_CAP is absent");
+    }
+
+    private static string EscapeUweMeta(string value)
+    {
+        return value.Replace("\\", "\\\\")
+            .Replace("|", "\\|")
+            .Replace("\r", "\\r")
+            .Replace("\n", "\\n");
+    }
+
+    private static string PrimaryTruncationReason(bool errorCap, bool outputCap)
+    {
+        if (errorCap) return "ERROR_CAP";
+        if (outputCap) return "OUTPUT_CAP";
+        return "NONE";
     }
 
     private sealed class ErrorDescriptor

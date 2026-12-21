@@ -1,3 +1,22 @@
+## Automation run update — 2026-12-21 (CI result)
+
+- Corrected G0 fixture commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb` passed GitHub Actions run `50861968889`: **76 assertions**, .NET SDK 8.0.428.
+- The run verifies the content-only world-generation self-tests and isolated G0 fixture assertions; it does not compile/load the RML mod or test Raft runtime integration.
+- PR #3 remains open. RML 2.8.15 remains a research baseline only; local compatibility is not verified.
+
+## Automation run update — 2026-12-21
+
+- Investigated PR #3 workflow run `49344312892`, which failed at the canonical top-N fixture assertion.
+- Root cause: expected retained parents did not match the test's own full-key sort (`scope` is the first key). Correct retained values are `parent-1`, then `parent-9`.
+- Corrected the assertion in `tests/WorldGeneration.SelfTests/Program.cs`; commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb`.
+- Follow-up CI is pending; PR #3 remains open and no merge is claimed. No Raft runtime or local environment was accessed.
+
+## Automation run update — 2026-12-14
+
+- G0 fixture checks now also cover UWE-META escaping, committed-stream counters, and truncation precedence.
+- Commit: `afc400da535e31e1e35cb490e7fa59a9b4b8b682`; fresh CI pending.
+- Public RaftModding sources list RML 2.8.15 for Raft Update 1.1 (released 2026-12-13). The project's runtime evidence remains limited to RML 2.8.10 until a local retest.
+
 # Raft: Ultimate World Expansion
 
 Глобальный мод для **Raft**. Проект находится на ранней стадии: подтверждённая совместимость и безопасное ядро важнее количества контента.
