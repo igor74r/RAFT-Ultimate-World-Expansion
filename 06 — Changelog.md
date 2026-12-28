@@ -1,3 +1,9 @@
+## 2026-12-28 — PR #3 merged and evidence boundary clarified
+- Reviewed and squash-merged PR #3 into `main`; merge commit: `62b490c9b96291992f92147c2adcdb8fdc593cce`.
+- PR-head CI run #22 passed with 76 assertions. Post-merge main run #23 was queued at the time of this update.
+- Clarified that G0 fixtures are test-local demonstrations, not a production UWE-META implementation or full conformance suite.
+- No game files, local installation, saves, or runtime state changed.
+
 ## 2026-12-21 — corrected G0 fixture CI pass
 - Fixed canonical top-N expected ordering after run `49344312892` failed.
 - Follow-up run `50861968889` passed with `PASS: 76 assertions` on .NET SDK 8.0.428.
