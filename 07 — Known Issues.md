@@ -1,3 +1,9 @@
+## 2026-12-28 — status update
+- PR #3 merged as `62b490c9b96291992f92147c2adcdb8fdc593cce`; PR-head CI passed (76 assertions), while post-merge main CI run #23 was still queued.
+- **ISSUE-023 remains OPEN:** no production UWE-META writer/parser; current fixtures validate local helper examples only, not full protocol semantics or serialized output.
+- **ISSUE-024 remains OPEN:** RML 2.8.15 public release note is a research baseline only; local compatibility is not verified. Historical runtime evidence is RML 2.8.10.
+- **ISSUE-020 remains OPEN:** no connected Windows device, local Obsidian vault, Raft installation or exact target-build DLL/IL was available in this run.
+
 ## 2026-12-21 — ISSUE-025 resolved
 - The incorrect expected top-N parent was corrected in commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb`.
 - Follow-up workflow run `50861968889` passed with 76 assertions. **Resolved for the current fixture implementation.**
