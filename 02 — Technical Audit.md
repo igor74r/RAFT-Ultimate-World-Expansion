@@ -1,3 +1,9 @@
+## Audit update — 2026-12-28
+- PR #3 was reviewed and squash-merged as `62b490c9b96291992f92147c2adcdb8fdc593cce`.
+- PR-head CI run #22 passed with 76 assertions. Main-branch run #23 for the merge commit was queued at the time of this audit; post-merge CI is pending.
+- Important scope finding: current fixture helpers (`EscapeUweMeta`, `PrimaryTruncationReason`, and sample-array counter calculations) are test-local demonstrations. They are not shared production protocol code and do not establish end-to-end conformance. Treat the pass as repository self-test validation only.
+- No Raft API compatibility claims changed. RML 2.8.15 is not locally validated; only historical v0.1.1 runtime evidence on RML 2.8.10 / Raft 1.1.01 remains.
+
 ## 2026-12-21 — follow-up CI verified
 - Workflow run `50861968889` for corrected fixture commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb` completed successfully.
 - Job log reports `PASS: 76 assertions` on .NET SDK 8.0.428.
