@@ -1,3 +1,10 @@
+## Current public-source check — 2026-12-28
+- Official RaftModding loader page lists launcher/RML **2.8.15** for Raft Update 1.1, released **2026-12-13**. The official page says the loader supports the official Steam release on Windows 10; it is not affiliated with Redbeet Interactive/Raft.
+- Official 2.8.15 changelog reports one fix: a rare startup crash when a mod could be compiled several times concurrently.
+- The current Mod API reference still documents `HMLLibrary.Mod`, `GetModInfo()`, `Log(object)`, embedded-file access and lifecycle callbacks. Documentation is not a substitute for checking exact local assembly signatures.
+- Project compatibility status is unchanged: historical runtime evidence is RML 2.8.10 / Raft 1.1.01. **Do not upgrade the project's tested baseline to 2.8.15 until a local build/load smoke test is performed.**
+- Sources: https://www.raftmodding.com/loader/ ; https://www.raftmodding.com/loader/2.8.15 ; https://api.raftmodding.com/modding-api/mod
+
 [Reading 89 lines from start (total: 89 lines, 0 remaining)]
 
 ---
