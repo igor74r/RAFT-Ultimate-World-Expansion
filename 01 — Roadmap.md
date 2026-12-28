@@ -1,3 +1,10 @@
+## Authoritative update — 2026-12-28
+- PR #3 merged into `main` by squash commit `62b490c9b96291992f92147c2adcdb8fdc593cce`.
+- PR-head workflow run #22 (`50862138908`) passed: 76 assertions, .NET SDK 8.0.428. Post-merge main run #23 (`52349944143`) was queued at verification time; no post-merge PASS is claimed.
+- The merged G0 fixtures test local helper functions and sample arrays only. They do **not** exercise a production UWE-META writer/parser, serialized stream, or full G0 semantics. G0 remains unapproved; PHASE 0 remains active.
+- No new runtime evidence: v0.1.2 in-game load remains unconfirmed; v0.1.3 remains unimplemented; custom Landmark/AssetBundle registration remains unproven.
+- This run used GitHub-hosted project notes only. Local Obsidian, Windows, Raft installation and exact game DLL/IL were not accessible.
+
 ## Automation run update — 2026-12-21 (follow-up CI)
 - Corrected fixture commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb` passed PR workflow run `50861968889` (run #20): `PASS: 76 assertions`, .NET SDK 8.0.428, job `data-generation-tests`.
 - The pass covers existing content-only world-generation tests plus repository-only G0 fixtures. It does not validate UWE-META writer/parser conformance or Raft/RML runtime integration.
