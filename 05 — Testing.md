@@ -1,3 +1,9 @@
+## Test evidence update — 2026-12-28
+- PR-head run #22 (`50862138908`) succeeded with 76 assertions on .NET SDK 8.0.428.
+- PR #3 is merged to `main` at `62b490c9b96291992f92147c2adcdb8fdc593cce`.
+- Main push run #23 (`52349944143`) was queued when checked; await its final result before claiming merge-commit CI success.
+- Coverage boundary: fixture assertions execute local helper methods and manually constructed sample records. They do not call a production UWE-META writer/parser, verify byte/character accounting against emitted output, or exercise the full 512-record/32-error limits. Do not label these full protocol tests.
+
 ## 2026-12-21 — corrected PR-head fixture CI PASS
 - Run `50861968889`, job `data-generation-tests`, completed successfully; exact log: `PASS: 76 assertions`, .NET SDK 8.0.428.
 - This confirms the corrected top-N expectation and all currently wired self-tests. It does not imply full protocol conformance or game integration.
