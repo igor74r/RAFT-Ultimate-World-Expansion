@@ -1,3 +1,5 @@
+> **Current verified status — 2026-12-28:** PR #3 was squash-merged into `main` as `62b490c9b96291992f92147c2adcdb8fdc593cce`. Its repository-only G0 fixtures are now in main. PR-head CI run #22 (`50862138908`) passed with 76 assertions; post-merge main CI run #23 (`52349944143`) is queued, not yet passed. The fixtures are small local helper checks, **not** a production UWE-META writer/parser or full protocol conformance suite. RML 2.8.15 remains an unverified research baseline; runtime evidence remains limited to RML 2.8.10 / Raft 1.1.01. No local Windows/Obsidian/game access occurred in this update.
+
 ## Automation run update — 2026-12-21 (CI result)
 
 - Corrected G0 fixture commit `e6e270e5e66abb112a079c87e45b38cfc06c78fb` passed GitHub Actions run `50861968889`: **76 assertions**, .NET SDK 8.0.428.
