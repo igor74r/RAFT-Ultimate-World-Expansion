@@ -1,3 +1,20 @@
+## 2026-12-21 — corrected PR-head fixture CI PASS
+- Run `50861968889`, job `data-generation-tests`, completed successfully; exact log: `PASS: 76 assertions`, .NET SDK 8.0.428.
+- This confirms the corrected top-N expectation and all currently wired self-tests. It does not imply full protocol conformance or game integration.
+## 2026-12-21 — PR #3 CI regression and correction
+- Verified run `49344312892` failed at the first G0 fixture assertion; workflow setup and .NET 8 compilation completed.
+- Root cause: incorrect expected second parent in the fixture, not a compiler or game-integration failure. Canonical string ordering yields `scope-a/parent-1`, then `scope-a/parent-9`.
+- Corrected the expectation in `Program.cs`; follow-up run must pass before this fixture layer is accepted.
+- Existing passing main CI evidence (69 assertions) does not include this corrected PR-head state.
+## Automation run update — 2026-12-14
+
+Added repository-only executable assertions for:
+- UWE-META escaping of `|`, `\\`, CR and LF;
+- committed-stream record/error/truncation counters;
+- primary truncation-reason precedence.
+
+These are isolated fixture checks, not full protocol conformance or Raft runtime tests. Fresh CI for commit `afc400da535e31e1e35cb490e7fa59a9b4b8b682` is pending.
+
 
 ## Read-only World probe build — 2026-11-06
 | Check | Result | Evidence |

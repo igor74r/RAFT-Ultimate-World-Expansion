@@ -1,3 +1,20 @@
+## 2026-12-21 — corrected G0 fixture CI pass
+- Fixed canonical top-N expected ordering after run `49344312892` failed.
+- Follow-up run `50861968889` passed with `PASS: 76 assertions` on .NET SDK 8.0.428.
+- PR #3 remains open; this is a repository-only data/self-test pass, not an RML or Raft runtime test.
+## 2026-12-21 — fix G0 fixture expectation after CI failure
+- Inspected PR #3 CI run `49344312892`; diagnosed the top-N assertion's expected value as inconsistent with the implemented canonical sort order.
+- Corrected the expected retained second parent from `parent-2` to `parent-9` in `tests/WorldGeneration.SelfTests/Program.cs`.
+- Commit: `e6e270e5e66abb112a079c87e45b38cfc06c78fb`.
+- Follow-up CI not yet verified. No production/game code changed.
+## 2026-12-14 — G0 fixture extension and API baseline refresh
+
+- Extended `tests/WorldGeneration.SelfTests/Program.cs` with executable checks for UWE-META escaping, committed-stream counters, and truncation-reason precedence.
+- Kept the checks repository-only and independent of Raft runtime assemblies.
+- Commit: `afc400da535e31e1e35cb490e7fa59a9b4b8b682`.
+- Refreshed the external research note: RaftModLoader public sources list RML 2.8.15 for Raft Update 1.1, released 2026-12-13. This is not local compatibility evidence.
+- Fresh CI pending at report time.
+
 
 ### Read-only World probe source and package — 2026-11-06
 - Created documentation/project backup at 05 — Releases/backup-docs-20261106-worldgen-audit and backup-rml-project-20261106-pre-worldprobe before edits.
